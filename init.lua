@@ -61,7 +61,6 @@ vim.opt.smartcase = true -- case sensitive if uppercase in string
 vim.opt.signcolumn = "yes" -- always show a sign column
 vim.opt.colorcolumn = "100" -- show a column at 100 position chars
 vim.opt.showmatch = true -- highlights matching brackets
-vim.opt.completeopt = "menuone,noinsert,noselect" -- completion options
 vim.opt.showmode = false -- do not show the mode, instead have it in statusline
 vim.opt.pumheight = 10 -- popup menu height
 vim.opt.pumblend = 10 -- popup menu transparency
@@ -210,7 +209,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = augroup,
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
@@ -395,9 +394,9 @@ local function load_obsidian()
 	-- created just now and so missed buffers that are already open: replay them for those.
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 		if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "markdown" then
-			vim.api.nvim_exec_autocmds("FileType", { group = "obsidian_setup", buffer = buf, modeline = false })
+			vim.api.nvim_exec_autocmds("FileType", { group = "obsidian_setup", buf = buf, modeline = false })
 			vim.api.nvim_buf_call(buf, function()
-				vim.api.nvim_exec_autocmds("BufEnter", { group = "obsidian_setup", buffer = buf, modeline = false })
+				vim.api.nvim_exec_autocmds("BufEnter", { group = "obsidian_setup", buf = buf, modeline = false })
 			end)
 		end
 	end
@@ -460,7 +459,7 @@ vim.keymap.set("n", "<leader>fb", function()
 	require("fzf-lua").buffers()
 end, { desc = "FZF Buffers" })
 vim.keymap.set("n", "<leader>fh", function()
-	require("fzf-lua").help_tags()
+	require("fzf-lua").helptags()
 end, { desc = "FZF Help Tags" })
 vim.keymap.set("n", "<leader>fx", function()
 	require("fzf-lua").diagnostics_document()
@@ -487,8 +486,7 @@ require("mini.bufremove").setup({})
 require("mini.notify").setup({})
 require("mini.icons").setup({})
 
--- statusline: theme "auto" pulls colors straight from melange's highlight
--- groups (no dedicated melange lualine theme exists, so this generates one)
+-- statusline
 require("lualine").setup({
 	options = {
 		theme = "melange", -- melange-nvim ships a dedicated lualine theme
@@ -671,7 +669,7 @@ local function lsp_on_attach(ev)
 	local opts = { noremap = true, silent = true, buffer = bufnr }
 
 	vim.keymap.set("n", "<leader>gd", function()
-		require("fzf-lua").lsp_definitions({ jump_to_single_result = true })
+		require("fzf-lua").lsp_definitions({ jump1 = true })
 	end, opts)
 
 	vim.keymap.set("n", "<leader>gD", vim.lsp.buf.definition, opts)
@@ -690,13 +688,7 @@ local function lsp_on_attach(ev)
 	vim.keymap.set("n", "<leader>d", function()
 		vim.diagnostic.open_float({ scope = "cursor" })
 	end, opts)
-	vim.keymap.set("n", "<leader>nd", function()
-		vim.diagnostic.jump({ count = 1 })
-	end, opts)
-
-	vim.keymap.set("n", "<leader>pd", function()
-		vim.diagnostic.jump({ count = -1 })
-	end, opts)
+	-- next/previous diagnostic: Neovim's built-in ]d and [d
 
 	vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
 
@@ -960,7 +952,7 @@ local function FloatingTerminal()
 	local term_augroup = vim.api.nvim_create_augroup("FloatingTermLeave_" .. terminal_state.win, { clear = true })
 	vim.api.nvim_create_autocmd("BufLeave", {
 		group = term_augroup,
-		buffer = terminal_state.buf,
+		buf = terminal_state.buf,
 		callback = function()
 			if terminal_state.is_open and terminal_state.win and vim.api.nvim_win_is_valid(terminal_state.win) then
 				vim.api.nvim_win_close(terminal_state.win, false)
