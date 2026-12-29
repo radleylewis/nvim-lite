@@ -10,7 +10,7 @@
       "src": "https://github.com/creativenull/efmls-configs-nvim"
     },
     "fzf-lua": {
-      "rev": "a3b5e6bebcc604d0286fffa1c4eb05b066a2a198",
+      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
       "src": "https://www.github.com/ibhagwan/fzf-lua"
     },
     "lualine.nvim": {
@@ -26,19 +26,19 @@
       "src": "https://github.com/savq/melange-nvim"
     },
     "mini.nvim": {
-      "rev": "24cf4ad5840f0d092e3d8296b17eaf7026bf27f3",
+      "rev": "f04658187acbcb5f43adda6660ae0cb34b3a02fa",
       "src": "https://www.github.com/echasnovski/mini.nvim"
     },
     "nvim-lspconfig": {
-      "rev": "7d22e678970d95d8d18494ec389c52b07111c53a",
+      "rev": "57a0b8f0d20062ba0f8bf821f02eec96c99461d9",
       "src": "https://www.github.com/neovim/nvim-lspconfig"
     },
     "nvim-tree.lua": {
-      "rev": "6e539e91302d2e201b078a45d214177140134523",
+      "rev": "12d3a7d657a188177cba6009ce9537401b75c1c6",
       "src": "https://www.github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
-      "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+      "rev": "33948e31a38c921755a24f0b9edfdce29d257482",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -47,11 +47,11 @@
       "src": "https://github.com/JoosepAlviste/nvim-ts-context-commentstring"
     },
     "obsidian.nvim": {
-      "rev": "7b00dc1fbcd339ea3b0ed796f55ecb8b37484e0b",
+      "rev": "1e8bf4169f4290e496185a0583ae8bd3ab537d5c",
       "src": "https://github.com/obsidian-nvim/obsidian.nvim"
     },
     "rustaceanvim": {
-      "rev": "0257bfd737af5265647b2e50654481666372e6d5",
+      "rev": "ce7e59ad0f7b549cf92560a732e84c7ce7207bfb",
       "src": "https://github.com/mrcjkb/rustaceanvim"
     },
     "vim-tmux-navigator": {
